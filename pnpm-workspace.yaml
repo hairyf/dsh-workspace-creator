@@ -1,0 +1,21 @@
+ignoreWorkspaceRootCheck: true
+catalogMode: manual
+
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - '@types/node@25.9.0'
+  - tsx@4.22.2
+  - bumpp@12.0.0
+
+trustPolicy: no-downgrade
+shellEmulator: true
+
+allowBuilds:
+  '@deepseek-ai/dsh-subprocess-local': true
+  '@google/genai': true
+  esbuild: true
+  koffi: true
+  node-pty: true
+  playwright: true
+  protobufjs: true
+  simple-git-hooks: true
