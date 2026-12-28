@@ -1,6 +1,6 @@
 Adding folders one by one?
 
-`dsh-workspace-creator` upgrades the official **Add workspace** action and shortcut in DeepSeek Harness (`>= 0.3.0-alpha.1`) with a native batch dialog — add a single folder or all subfolders, format workspace names, rename inline, and confirm in one click.
+`dsh-workspace-creator` upgrades the official **Add workspace** action and shortcut in DeepSeek Harness (`>= 0.4.0-rc.1 < 0.5.0`) with a native batch dialog — add a single folder or all subfolders, format workspace names, rename inline, and confirm in one click. Version 0.2.x targets DSH 0.4.x and Cordis 4.3; DSH 0.3.x users should stay on 0.1.x.
 
 <h1 align='center'>
 <samp>dsh-workspace-creator</samp>

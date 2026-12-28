@@ -1,6 +1,6 @@
 还在一个一个手动添加工作区目录？
 
-`dsh-workspace-creator` 为 DeepSeek Harness（`>= 0.3.0-alpha.1`）升级官方**添加工作区**入口与快捷键，提供原生批量添加弹窗——支持单独添加目录、一键导入目录下所有子目录、格式化工作区名称、点击单项内联改名并一键确认添加。
+`dsh-workspace-creator` 为 DeepSeek Harness（`>= 0.4.0-rc.1 < 0.5.0`）升级官方**添加工作区**入口与快捷键，提供原生批量添加弹窗——支持单独添加目录、一键导入目录下所有子目录、格式化工作区名称、点击单项内联改名并一键确认添加。0.2.x 面向 DSH 0.4.x 与 Cordis 4.3；DSH 0.3.x 用户请继续使用 0.1.x。
 
 <h1 align='center'>
 <samp>dsh-workspace-creator</samp>

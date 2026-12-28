@@ -144,38 +144,16 @@ export function WorkspaceCreatorFlow({
   const validation = useMemo(() => {
     const invalidKeys = new Set<string>()
     let firstError: string | null = null
-    const seenNames = new Map<string, string>()
 
     for (const item of items) {
-      const name = effectiveName(item).trim()
-      if (name === '') {
+      if (effectiveName(item).trim() === '') {
         invalidKeys.add(item.key)
         firstError ??= t('error.emptyName')
-        continue
-      }
-
-      const conflictWithExisting = existingWorkspaces.some(
-        ws => normalizePathKey(ws.path) !== item.key && ws.title === name,
-      )
-      if (conflictWithExisting) {
-        invalidKeys.add(item.key)
-        firstError ??= t('error.duplicateName', { name })
-        continue
-      }
-
-      const previousKey = seenNames.get(name)
-      if (previousKey !== undefined) {
-        invalidKeys.add(previousKey)
-        invalidKeys.add(item.key)
-        firstError ??= t('error.duplicateName', { name })
-      }
-      else {
-        seenNames.set(name, item.key)
       }
     }
 
     return { invalidKeys, firstError }
-  }, [effectiveName, existingWorkspaces, items, t])
+  }, [effectiveName, items, t])
 
   const appendPaths = useCallback((entries: readonly { path: string, name?: string }[]) => {
     setItems((current) => {
