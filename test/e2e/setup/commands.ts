@@ -89,8 +89,7 @@ async function dismissFirstRunOverlays(page: Page): Promise<void> {
   const notice = page.locator('[role="dialog"]').filter({ hasText: /Preview Notice|预览提示/u }).first()
   try {
     await notice.waitFor({ state: 'visible', timeout: 8000 })
-    await notice.getByRole('button', { name: /^(?:Continue|继续)$/u }).click()
-    await notice.waitFor({ state: 'detached', timeout: 8000 })
+    await dismissUntilDetached(page, notice, /^(?:Continue|继续)$/u)
   }
   catch {
     // Already dismissed or not shown in this profile.
@@ -99,12 +98,22 @@ async function dismissFirstRunOverlays(page: Page): Promise<void> {
   const onboarding = page.locator('[role="dialog"]').filter({ hasText: /Get started|开始使用/u }).first()
   try {
     await onboarding.waitFor({ state: 'visible', timeout: 4000 })
-    await onboarding.getByRole('button', { name: /^(?:Close|关闭)$/u }).click()
-    await onboarding.waitFor({ state: 'detached', timeout: 8000 })
+    await dismissUntilDetached(page, onboarding, /^(?:Close|关闭)$/u)
   }
   catch {
     // Already dismissed or not shown in this profile.
   }
+}
+
+async function dismissUntilDetached(page: Page, dialog: ReturnType<Page['locator']>, buttonName: RegExp): Promise<void> {
+  const deadline = Date.now() + 20_000
+  while (Date.now() < deadline) {
+    if (!(await dialog.isVisible().catch(() => false)))
+      return
+    await dialog.getByRole('button', { name: buttonName }).click({ timeout: 2000 }).catch(() => {})
+    await page.waitForTimeout(150)
+  }
+  await dialog.waitFor({ state: 'detached', timeout: 2000 })
 }
 
 /** A fresh browser context carrying the session cookie, landed on the shell. */
@@ -115,6 +124,7 @@ async function newDshPage(): Promise<Page> {
   const page = await context.newPage()
   // DSH is a single page app, so this navigation is the whole app.
   await page.goto(scaffold!.baseUrl, { waitUntil: 'load' })
+  await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})
   await dismissFirstRunOverlays(page)
   return page
 }

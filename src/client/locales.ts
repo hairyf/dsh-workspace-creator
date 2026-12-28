@@ -24,7 +24,6 @@ export const zh = {
   'format.titleCase': 'Title Case',
   'notice.noSubfolders': '所选目录下没有可添加的子目录。',
   'notice.truncated': '子目录较多，已加载前 {count} 个目录。',
-  'error.duplicateName': '工作区名称“{name}”重复，请点击对应项修改名称。',
   'error.emptyName': '工作区名称不能为空。',
 } as const
 
@@ -56,6 +55,5 @@ export const en: Record<WorkspaceCreatorKey, string> = {
   'format.titleCase': 'Title Case',
   'notice.noSubfolders': 'No subfolders found in the selected directory.',
   'notice.truncated': 'Loaded the first {count} subfolders.',
-  'error.duplicateName': 'Duplicate workspace name "{name}". Click the item to rename it.',
   'error.emptyName': 'Workspace name cannot be empty.',
 }
